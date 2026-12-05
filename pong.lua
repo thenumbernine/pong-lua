@@ -628,7 +628,7 @@ local numKeys = ffi.new('int[1]')
 local joysticks = {}
 local sdlInitFlags = sdl.SDL_INIT_VIDEO
 if useJoystick then
-	sdlInitFlags = bit.bor(sdlInitFlags, sdl.SDL_INIT_JOYSTICK)
+	sdlInitFlags = sdlInitFlags | sdl.SDL_INIT_JOYSTICK
 end
 
 local rendererClass = Renderer.requireClasses.OpenGLES2
@@ -669,7 +669,7 @@ function App:update()
 
 	gl.glDisable(gl.GL_DEPTH_TEST)
 	gl.glDisable(gl.GL_CULL_FACE)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	R:drawRect(worldSize*.5, worldSize*.5, worldSize, worldSize, 0, 0, 0, 0)
 	if ballTex then ballTex:bind() end
